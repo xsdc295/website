@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汽车线束护套 - 产品展示</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #00d4ff;
+            --secondary: #7c3aed;
+            --bg-dark: #0a0e1a;
+            --bg-card: rgba(20,30,50,0.6);
+            --text-muted: #94a3b8;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: var(--bg-dark);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10,14,26,0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,212,255,0.1);
+        }
+
+        .nav-brand {
+            font-size: 20px;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border: 1px solid rgba(0,212,255,0.3);
+            background: rgba(0,212,255,0.05);
+            color: var(--primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0,212,255,0.15);
+            box-shadow: 0 0 15px rgba(0,212,255,0.3);
+        }
+
+        .marquee-wrap {
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .marquee-bar {
+            background: linear-gradient(90deg, rgba(0,102,204,0.8), rgba(0,204,255,0.8));
+            padding: 12px 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-content {
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            white-space: nowrap;
+            display: inline-block;
+            padding-left: 100%;
+        }
+
+        .marquee-content.scrolling {
+            animation: marquee-scroll 60s linear infinite;
+        }
+
+        .marquee-content.speed-slow { animation-duration: 90s; }
+        .marquee-content.speed-medium { animation-duration: 60s; }
+        .marquee-content.speed-fast { animation-duration: 30s; }
+        .marquee-content.speed-custom { animation-duration: var(--marquee-duration, 60s); }
+
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .marquee-controls-bar {
+            background: rgba(0,0,0,0.3);
+            padding: 8px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .marquee-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(0,0,0,0.4);
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .marquee-btn:hover { 
+            background: rgba(0,0,0,0.6);
+            transform: scale(1.1);
+        }
+        .marquee-btn.active { 
+            background: rgba(0,212,255,0.4);
+            box-shadow: 0 0 10px rgba(0,212,255,0.3);
+        }
+
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+
+        .hero-bg:hover { transform: scale(1.02); }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(10,14,26,0.9));
+        }
+
+        .company-slogan {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: rgba(255,255,255,0.95);
+            text-shadow: 0 2px 20px rgba(0,0,0,0.8), 0 0 30px rgba(0,212,255,0.3);
+            white-space: nowrap;
+            letter-spacing: 4px;
+        }
+
+        .section {
+            padding: 60px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(0,212,255,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0,212,255,0.3);
+            box-shadow: 0 10px 40px rgba(0,212,255,0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-img img { width: 100%; height: 100%; object-fit: cover; }
+        .product-img .placeholder { color: #444; font-size: 14px; text-align: center; }
+
+        .product-info { padding: 20px; }
+        .product-name { font-size: 18px; margin-bottom: 10px; }
+        .product-desc { color: var(--text-muted); font-size: 14px; }
+        
+        .product-specs {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0,212,255,0.05);
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .video-section {
+            padding: 60px 30px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .video-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid rgba(0,212,255,0.2);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .video-box video, .video-box iframe { width: 100%; height: 450px; display: block; }
+
+        .video-placeholder {
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            padding: 30px;
+            background: var(--bg-card);
+            border: 1px solid rgba(0,212,255,0.1);
+            border-radius: 12px;
+            min-width: 220px;
+            text-align: center;
+        }
+
+        .contact-icon { font-size: 36px; margin-bottom: 15px; }
+        .contact-label { color: var(--text-muted); font-size: 14px; margin-bottom: 10px; }
+        .contact-value { font-size: 18px; }
+
+        .footer {
+            padding: 30px;
+            text-align: center;
+            background: rgba(0,0,0,0.3);
+            color: #666;
+            font-size: 14px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show { display: flex; }
+
+        .modal-box {
+            background: rgba(20,30,50,0.95);
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 900px;
+            border: 1px solid rgba(0,212,255,0.2);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover { 
+            color: #fff; 
+            background: rgba(255,255,255,0.1);
+        }
+
+        .form-group { margin-bottom: 15px; }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(0,212,255,0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0,212,255,0.2);
+        }
+
+        .form-textarea { min-height: 100px; resize: vertical; }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #0066cc, #00ccff);
+            color: #fff;
+        }
+
+        .btn-primary:hover { 
+            box-shadow: 0 0 20px rgba(0,204,255,0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(0,212,255,0.1);
+            color: var(--primary);
+            border: 1px solid rgba(0,212,255,0.3);
+        }
+
+        .btn-danger {
+            background: rgba(255,59,48,0.1);
+            color: #ff3b30;
+            border: 1px solid rgba(255,59,48,0.3);
+        }
+
+        .btn-danger:hover {
+            background: rgba(255,59,48,0.2);
+        }
+
+        .upload-area {
+            border: 2px dashed rgba(0,212,255,0.3);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(0,212,255,0.05);
+        }
+
+        .upload-area input[type="file"] { 
+            display: none; 
+        }
+
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background: rgba(0,212,255,0.1);
+            transform: scale(1.02);
+        }
+
+        .hint { font-size: 12px; color: #555; margin-top: 10px; }
+
+        .settings-panel {
+            display: flex;
+            gap: 20px;
+        }
+
+        .settings-menu { width: 180px; flex-shrink: 0; }
+
+        .settings-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(0,212,255,0.05);
+            border: 1px solid rgba(0,212,255,0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settings-item:hover {
+            background: rgba(0,212,255,0.15);
+            border-color: rgba(0,212,255,0.3);
+        }
+
+        .settings-item.active {
+            background: rgba(0,212,255,0.2);
+            border-color: var(--primary);
+        }
+
+        .settings-item-icon { font-size: 18px; }
+        .settings-item-label { font-size: 14px; }
+
+        .settings-content { flex: 1; }
+
+        .settings-tab { display: none; }
+        .settings-tab.active { display: block; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            border-radius: 8px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 3000;
+            font-size: 14px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .toast.show { opacity: 1; }
+        .toast.success { background: linear-gradient(90deg, #00cc66, #00ff99); }
+        .toast.error { background: linear-gradient(90deg, #cc3333, #ff6666); }
+        .toast.info { background: linear-gradient(90deg, #0066cc, #00ccff); }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .company-slogan {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 32px;
+            color: rgba(255,255,255,0.85);
+            text-shadow: 0 0 20px rgba(0,0,0,0.8), 0 0 40px rgba(0,0,0,0.6);
+            letter-spacing: 4px;
+            cursor: grab;
+            z-index: 10;
+            padding: 15px 30px;
+            border-radius: 8px;
+            transition: box-shadow 0.3s;
+            touch-action: none;
+        }
+        .company-slogan:active {
+            cursor: grabbing;
+        }
+        .company-slogan.dragging {
+            opacity: 0.8;
+            box-shadow: 0 0 30px rgba(0,212,255,0.5);
+        }
+        .company-slogan[contenteditable="true"] {
+            outline: 2px solid rgba(0,212,255,0.5);
+            cursor: text;
+        }
+
+        .culture-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+        .culture-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0,212,255,0.2);
+        }
+        .culture-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .culture-card-content {
+            padding: 15px;
+        }
+        .culture-card-title {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .culture-card-text {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .culture-placeholder {
+            background: rgba(0,212,255,0.05);
+            border: 2px dashed rgba(0,212,255,0.3);
+            border-radius: 12px;
+            padding: 60px;
+            text-align: center;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .culture-placeholder:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .videos-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px 0;
+        }
+        .video-item {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0,212,255,0.2);
+        }
+        .video-item video, .video-item iframe {
+            width: 100%;
+            height: 280px;
+            display: block;
+        }
+        .video-item-actions {
+            padding: 10px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .video-item-actions button {
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-section { height: 500px; }
+            .video-box video, .video-box iframe { height: 250px; }
+            .video-placeholder { height: 250px; }
+            .marquee-controls-bar { justify-content: center; }
+            .settings-panel { flex-direction: column; }
+            .settings-menu { width: 100%; }
+            .company-slogan { font-size: 20px; letter-spacing: 2px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand" id="navBrand" contenteditable="true" onclick="this.setAttribute('contenteditable','true');" onblur="saveNavBrand();">线束护套</div>
+        <div class="nav-links">
+            <a href="#home">首页</a>
+            <a href="#products">产品中心</a>
+            <a href="#video">生产视频</a>
+            <a href="#culture">企业文化</a>
+            <a href="#contact">联系我们</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+            <div class="marquee-controls-bar" style="background:transparent;padding:0;">
+                <button class="marquee-btn" onclick="setMarqueeSpeed('slow')" title="慢速(90秒)">🐢</button>
+                <button class="marquee-btn active" onclick="setMarqueeSpeed('medium')" title="中速(60秒)">🚶</button>
+                <button class="marquee-btn" onclick="setMarqueeSpeed('fast')" title="快速(30秒)">🚀</button>
+                <button class="marquee-btn" onclick="toggleMarquee()" id="marqueeToggle" title="播放/暂停">⏸️</button>
+            </div>
+            <button class="nav-btn" onclick="openSettings()">⚙️ 设置</button>
+        </div>
+    </nav>
+
+    <div class="marquee-wrap">
+        <div class="marquee-bar">
+            <div class="marquee-content scrolling speed-medium" id="marqueeText">🎬 欢迎观看我司生产线束护套全过程视频 | 📢 重要会议：2024年度供应商大会将于下月举行</div>
+        </div>
+    </div>
+
+    <section class="hero-section" id="home">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+        <div class="company-slogan" id="companySlogan" 
+             onmousedown="startDrag(event)" 
+             ontouchstart="startDrag(event)"
+             ondblclick="editSlogan()">追求梦想 永恒不变</div>
+    </section>
+
+    <section class="section" id="products">
+        <h2 class="section-title" id="productsTitle">产品展示</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="section" id="culture">
+        <h2 class="section-title">企业文化</h2>
+        <div class="culture-gallery" id="cultureGallery">
+            <div class="culture-placeholder" onclick="openCultureEditor()">
+                <span style="font-size:48px;">🎨</span>
+                <p>点击添加企业文化内容</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-section" id="video">
+        <h2 class="section-title" id="videoTitle">生产视频</h2>
+        <div class="videos-container" id="videosContainer">
+            <div class="video-placeholder" onclick="openAddVideoModal()" style="cursor:pointer;">
+                <span style="font-size:48px;">➕</span>
+                <p>添加视频</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <h2 class="section-title" id="contactTitle">联系我们</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div class="contact-label">服务热线</div>
+                <div class="contact-value" id="phone">400-888-8888</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div class="contact-label">手机号码</div>
+                <div class="contact-value" id="mobile">138-0013-8000</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📧</div>
+                <div class="contact-label">电子邮箱</div>
+                <div class="contact-value" id="email">sales@example.com</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p id="footerText">© 2024 线束护套科技</p>
+    </footer>
+
+    <div class="modal" id="passwordModal">
+        <div class="modal-box" style="max-width:400px;">
+            <div class="modal-title">🔐 请输入密码</div>
+            <button class="modal-close" onclick="closeModal('passwordModal')">×</button>
+            <div class="form-group">
+                <label class="form-label">管理员密码</label>
+                <input type="password" class="form-input" id="passwordInput" placeholder="默认: admin123">
+            </div>
+            <button class="btn btn-primary" onclick="checkPassword()" style="width:100%;">确认</button>
+        </div>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-box">
+            <div class="modal-title">⚙️ 管理中心</div>
+            <button class="modal-close" onclick="closeModal('settingsModal')">×</button>
+            <div class="settings-panel">
+                <div class="settings-menu">
+                    <div class="settings-item active" onclick="showTab('home')">
+                        <span class="settings-item-icon">🏠</span>
+                        <span class="settings-item-label">首页设置</span>
+                    </div>
+                    <div class="settings-item" onclick="showTab('products')">
+                        <span class="settings-item-icon">📦</span>
+                        <span class="settings-item-label">产品管理</span>
+                    </div>
+                    <div class="settings-item" onclick="showTab('video')">
+                        <span class="settings-item-icon">🎥</span>
+                        <span class="settings-item-label">视频设置</span>
+                    </div>
+                    <div class="settings-item" onclick="showTab('marquee')">
+                        <span class="settings-item-icon">📢</span>
+                        <span class="settings-item-label">字幕管理</span>
+                    </div>
+                    <div class="settings-item" onclick="showTab('contact')">
+                        <span class="settings-item-icon">📞</span>
+                        <span class="settings-item-label">联系方式</span>
+                    </div>
+                    <div class="settings-item" onclick="showTab('data')">
+                        <span class="settings-item-icon">💾</span>
+                        <span class="settings-item-label">数据管理</span>
+                    </div>
+                    <div class="settings-item" onclick="showTab('security')">
+                        <span class="settings-item-icon">🔒</span>
+                        <span class="settings-item-label">安全设置</span>
+                    </div>
+                    <div class="settings-item" onclick="showTab('nav')">
+                        <span class="settings-item-icon">🏷️</span>
+                        <span class="settings-item-label">导航设置</span>
+                    </div>
+                </div>
+                <div class="settings-content">
+                    <div class="settings-tab active" id="tab-home">
+                        <h3 style="margin-bottom:20px;color:#00d4ff;">首页设置</h3>
+                        <div class="form-group">
+                            <label class="form-label">公司标语（完全透明）</label>
+                            <input type="text" class="form-input" id="settingSlogan" placeholder="输入公司标语">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">图片清晰度调节</label>
+                            <div style="display:flex;align-items:center;gap:15px;">
+                                <span style="color:#94a3b8;font-size:12px;">低</span>
+                                <input type="range" id="imageQualitySlider" min="10" max="100" value="70" style="flex:1;" oninput="updateQualityDisplay()">
+                                <span style="color:#94a3b8;font-size:12px;">高</span>
+                                <span id="qualityValue" style="color:#00d4ff;font-weight:bold;min-width:40px;">70%</span>
+                            </div>
+                            <p class="hint">数值越高图片越清晰，文件也越大。建议：产品图用80-100%，背景图用50-70%</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">首页背景图片</label>
+                            <div class="upload-area" onclick="document.getElementById('heroImageInput').click()" ondragover="event.preventDefault();this.classList.add('dragover');" ondragleave="this.classList.remove('dragover');" ondrop="event.preventDefault();this.classList.remove('dragover');handleDragImage('hero', event.dataTransfer.files);">
+                                <input type="file" id="heroImageInput" accept="image/*" onchange="handleImageUpload('hero')">
+                                <span style="font-size:36px;">🖼️</span>
+                                <p style="margin-top:10px;">点击或拖拽选择图片</p>
+                                <p class="hint">支持 JPG、PNG、GIF、WEBP，最大 10MB</p>
+                            </div>
+                            <div class="progress-bar" id="heroProgress" style="display:none;">
+                                <div class="progress-fill" id="heroProgressFill"></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveHomeSettings()">保存首页设置</button>
+                    </div>
+
+                    <div class="settings-tab" id="tab-products">
+                        <h3 style="margin-bottom:20px;color:#00d4ff;">产品管理</h3>
+                        <div id="productList"></div>
+                        <button class="btn btn-primary" style="margin-top:20px;" onclick="addProduct()">+ 添加新产品</button>
+                    </div>
+
+                    <div class="settings-tab" id="tab-video">
+                        <h3 style="margin-bottom:20px;color:#00d4ff;">视频管理</h3>
+                        <div id="videoList"></div>
+                        <div class="form-group" style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(0,212,255,0.1);">
+                            <label class="form-label">添加新视频</label>
+                            <div class="upload-area" onclick="document.getElementById('videoFileInput').click()" ondragover="event.preventDefault();this.classList.add('dragover');" ondragleave="this.classList.remove('dragover');" ondrop="event.preventDefault();this.classList.remove('dragover');handleDragVideo(event.dataTransfer.files);">
+                                <input type="file" id="videoFileInput" accept="video/*" onchange="handleVideoUpload()">
+                                <span style="font-size:36px;">🎬</span>
+                                <p style="margin-top:10px;">上传视频文件</p>
+                                <p class="hint">支持 MP4、WEBM、MOV，建议小于 50MB</p>
+                            </div>
+                            <div class="progress-bar" id="videoProgress" style="display:none;">
+                                <div class="progress-fill" id="videoProgressFill"></div>
+                            </div>
+                            <div style="text-align:center;margin:15px 0;color:#64748b;">或</div>
+                            <input type="text" class="form-input" id="newVideoLink" placeholder="粘贴视频链接（B站、优酷、腾讯视频等）">
+                        </div>
+                        <button class="btn btn-primary" onclick="addNewVideo()">添加视频</button>
+                    </div>
+
+                    <div class="settings-tab" id="tab-culture">
+                        <h3 style="margin-bottom:20px;color:#00d4ff;">企业文化管理</h3>
+                        <div id="cultureList"></div>
+                        <div class="form-group" style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(0,212,255,0.1);">
+                            <label class="form-label">添加新内容</label>
+                            <input type="text" class="form-input" id="newCultureTitle" placeholder="标题">
+                            <textarea class="form-textarea" id="newCultureText" placeholder="内容描述" style="margin-top:10px;"></textarea>
+                            <div class="upload-area" onclick="document.getElementById('cultureImageInput').click()" style="margin-top:10px;">
+                                <input type="file" id="cultureImageInput" accept="image/*" onchange="previewCultureImage(this);">
+                                <span style="font-size:36px;">🖼️</span>
+                                <p style="margin-top:10px;">选择配图（可选）</p>
+                            </div>
+                            <img id="cultureImagePreview" style="max-width:200px;margin-top:10px;display:none;">
+                        </div>
+                        <button class="btn btn-primary" onclick="addCulture()">添加企业文化</button>
+                    </div>
+
+                    <div class="settings-tab" id="tab-marquee">
+                        <h3 style="margin-bottom:20px;color:#00d4ff;">字幕管理</h3>
+                        <div class="form-group">
+                            <label class="form-label">字幕内容</label>
+                            <textarea class="form-textarea" id="settingMarqueeText" placeholder="输入字幕内容"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">播放速度</label>
+                            <select class="form-select" id="settingMarqueeSpeed" onchange="toggleCustomSpeed()">
+                                <option value="slow">慢速（90秒）</option>
+                                <option value="medium">中速（60秒）</option>
+                                <option value="fast">快速（30秒）</option>
+                                <option value="custom">自定义</option>
+                            </select>
+                            <div id="customSpeedInput" style="display:none;margin-top:10px;">
+                                <input type="number" class="form-input" id="customSpeedSeconds" placeholder="输入秒数" min="10" max="300" value="60">
+                                <p class="hint">输入字幕滚动一轮所需的秒数（10-300秒）</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveMarqueeSettings()">保存字幕设置</button>
+                    </div>
+
+                    <div class="settings-tab" id="tab-contact">
+                        <h3 style="margin-bottom:20px;color:#00d4ff;">联系方式</h3>
+                        <div class="form-group">
+                            <label class="form-label">服务热线</label>
+                            <input type="text" class="form-input" id="settingPhone">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">手机号码</label>
+                            <input type="text" class="form-input" id="settingMobile">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">电子邮箱</label>
+                            <input type="text" class="form-input" id="settingEmail">
+                        </div>
+                        <button class="btn btn-primary" onclick="saveContactSettings()">保存联系方式</button>
+                    </div>
+
+                    <div class="settings-tab" id="tab-data">
+                        <h3 style="margin-bottom:20px;color:#00d4ff;">数据管理</h3>
+                        <div class="form-group">
+                            <label class="form-label">公司名称（页脚显示）</label>
+                            <input type="text" class="form-input" id="settingCompanyName" placeholder="输入公司名称">
+                        </div>
+                        <button class="btn btn-primary" onclick="saveCompanyName()">保存公司名称</button>
+                        <hr style="border-color:rgba(0,212,255,0.1);margin:20px 0;">
+                        <button class="btn btn-secondary" onclick="exportData()" style="margin-right:10px;">📥 导出数据</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('importDataInput').click()">📤 导入数据</button>
+                        <input type="file" id="importDataInput" accept=".json" style="display:none;" onchange="importData()">
+                        <button class="btn btn-danger" onclick="resetData()" style="margin-top:10px;width:100%;">⚠️ 重置所有数据</button>
+                    </div>
+
+                    <div class="settings-tab" id="tab-security">
+                        <h3 style="margin-bottom:20px;color:#00d4ff;">安全设置</h3>
+                        <div class="form-group">
+                            <label class="form-label">当前密码</label>
+                            <input type="password" class="form-input" id="oldPassword" placeholder="输入当前密码">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">新密码</label>
+                            <input type="password" class="form-input" id="newPassword" placeholder="输入新密码（至少6位）">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">确认新密码</label>
+                            <input type="password" class="form-input" id="confirmPassword" placeholder="再次输入新密码">
+                        </div>
+                        <button class="btn btn-primary" onclick="changePassword()">修改密码</button>
+                    </div>
+
+                    <div class="settings-tab" id="tab-nav">
+                        <h3 style="margin-bottom:20px;color:#00d4ff;">导航设置</h3>
+                        <div class="form-group">
+                            <label class="form-label">公司名称（导航栏）</label>
+                            <input type="text" class="form-input" id="settingNavBrand" placeholder="输入公司名称">
+                        </div>
+                        <button class="btn btn-primary" onclick="saveNavBrandSettings()">保存导航设置</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const DEFAULT_PASSWORD = 'admin123';
+        const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
+        const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
+
+        const defaultData = {
+            slogan: '专业 · 精密 · 可靠的线束保护解决方案',
+            heroImage: '',
+            productsTitle: '产品展示',
+            videoTitle: '生产视频',
+            videoUrl: '',
+            videoType: '',
+            contactTitle: '联系我们',
+            phone: '400-888-8888',
+            mobile: '138-0013-8000',
+            email: 'sales@example.com',
+            footerText: '© 2024 线束护套科技',
+            companyName: '线束护套科技',
+            navBrand: '线束护套',
+            sloganPosition: { top: '30%', left: '50%' },
+            password: DEFAULT_PASSWORD,
+            marqueeText: '🎬 欢迎观看我司生产线束护套全过程视频 | 📢 重要会议：2024年度供应商大会将于下月举行',
+            marqueeSpeed: 'medium',
+            marqueeCustomSpeed: 60,
+            videos: [],
+            culture: [],
+            products: [
+                { id: 1, name: 'PA66尼龙护套', desc: '高强度尼龙材质，耐高温、耐油、耐磨', specs: '温度: -40°C~150°C | 阻燃: UL94 V-0', image: '' },
+                { id: 2, name: '三元乙丙橡胶护套', desc: '优异耐候性，防水防尘', specs: '温度: -50°C~125°C | 防水: IP67', image: '' },
+                { id: 3, name: 'PVC波纹管护套', desc: '经济实用，柔韧性好', specs: '温度: -20°C~105°C | 阻燃: UL94 V-2', image: '' },
+                { id: 4, name: '铝合金护套', desc: '金属外壳，屏蔽电磁干扰', specs: '屏蔽: >60dB | 导热: 200W/m·K', image: '' }
+            ]
+        };
+
+        function loadData() {
+            const saved = localStorage.getItem('siteData');
+            return saved ? JSON.parse(saved) : defaultData;
+        }
+
+        function saveData(data) {
+            localStorage.setItem('siteData', JSON.stringify(data));
+        }
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open('SiteDB', 2);
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => resolve(request.result);
+                request.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains('videos')) {
+                        db.createObjectStore('videos');
+                    }
+                    if (!db.objectStoreNames.contains('images')) {
+                        db.createObjectStore('images');
+                    }
+                };
+            });
+        }
+
+        async function saveVideoToDB(videoId, blob) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['videos'], 'readwrite');
+                const store = transaction.objectStore('videos');
+                const request = store.put(blob, videoId);
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function getVideoFromDB(videoId) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['videos'], 'readonly');
+                const store = transaction.objectStore('videos');
+                const request = store.get(videoId);
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function deleteVideoFromDB(videoId) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['videos'], 'readwrite');
+                const store = transaction.objectStore('videos');
+                const request = store.delete(videoId);
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function saveImageToDB(imageId, dataUrl) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['images'], 'readwrite');
+                const store = transaction.objectStore('images');
+                const request = store.put(dataUrl, imageId);
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function getImageFromDB(imageId) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['images'], 'readonly');
+                const store = transaction.objectStore('images');
+                const request = store.get(imageId);
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function deleteImageFromDB(imageId) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['images'], 'readwrite');
+                const store = transaction.objectStore('images');
+                const request = store.delete(imageId);
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function render() {
+            const data = loadData();
+
+            document.getElementById('companySlogan').textContent = data.slogan || '追求梦想 永恒不变';
+            
+            if (data.heroImage) {
+                try {
+                    const heroData = await getImageFromDB(data.heroImage);
+                    if (heroData) {
+                        document.getElementById('heroBg').style.backgroundImage = `url(${heroData})`;
+                    }
+                } catch (err) {
+                    console.error('加载首页图片失败:', err);
+                }
+            }
+
+            // 更新导航品牌
+            const navBrand = document.getElementById('navBrand');
+            navBrand.textContent = data.navBrand || '线束护套';
+
+            // 更新公司口号位置
+            const slogan = document.getElementById('companySlogan');
+            if (data.sloganPosition) {
+                slogan.style.top = data.sloganPosition.top || '30%';
+                slogan.style.left = data.sloganPosition.left || '50%';
+                slogan.style.transform = data.sloganPosition.left ? 'translateX(-50%)' : 'translateX(-50%)';
+            }
+            slogan.textContent = data.slogan || '追求梦想 永恒不变';
+
+            document.getElementById('productsTitle').textContent = data.productsTitle;
+            document.getElementById('videoTitle').textContent = data.videoTitle;
+            document.getElementById('contactTitle').textContent = data.contactTitle;
+            
+            document.getElementById('phone').textContent = data.phone;
+            document.getElementById('mobile').textContent = data.mobile;
+            document.getElementById('email').textContent = data.email;
+            document.getElementById('footerText').textContent = `© ${new Date().getFullYear()} ${data.companyName || '线束护套科技'}`;
+
+            const marqueeText = document.getElementById('marqueeText');
+            marqueeText.textContent = data.marqueeText;
+            marqueeText.classList.remove('speed-slow', 'speed-medium', 'speed-fast', 'speed-custom');
+            
+            if (data.marqueeSpeed) {
+                marqueeText.classList.add(`speed-${data.marqueeSpeed}`);
+                if (data.marqueeSpeed === 'custom' && data.marqueeCustomSpeed) {
+                    marqueeText.style.setProperty('--marquee-duration', data.marqueeCustomSpeed + 's');
+                }
+            }
+
+            updateSpeedButtons(data.marqueeSpeed);
+
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            for (const p of data.products) {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                let imgHtml = '<div class="placeholder">🖼️ 点击设置上传</div>';
+                if (p.image) {
+                    try {
+                        const imgData = await getImageFromDB(p.image);
+                        if (imgData) {
+                            imgHtml = `<img src="${imgData}">`;
+                        }
+                    } catch (err) {
+                        console.error('加载产品图片失败:', err);
+                    }
+                }
+                card.innerHTML = `
+                    <div class="product-img">
+                        ${imgHtml}
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${p.name}</h3>
+                        <p class="product-desc">${p.desc}</p>
+                        <div class="product-specs">${p.specs}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+
+            await renderVideos(data);
+            await renderCulture(data);
+        }
+
+        async function renderVideos(data) {
+            const container = document.getElementById('videosContainer');
+            container.innerHTML = '';
+
+            const videos = data.videos || [];
+            if (videos.length === 0) {
+                container.innerHTML = `
+                    <div class="video-placeholder" onclick="openSettings();showTab('video');" style="cursor:pointer;">
+                        <span style="font-size:48px;">➕</span>
+                        <p>添加视频</p>
+                    </div>
+                `;
+                return;
+            }
+
+            for (const video of videos) {
+                const item = document.createElement('div');
+                item.className = 'video-item';
+                
+                let videoContent = '';
+                if (video.type === 'link') {
+                    let embedUrl = getEmbedUrl(video.url);
+                    videoContent = `<iframe src="${embedUrl}" frameborder="0" allowfullscreen></iframe>`;
+                } else if (video.type === 'file') {
+                    try {
+                        const blob = await getVideoFromDB(video.id);
+                        if (blob) {
+                            const url = URL.createObjectURL(blob);
+                            videoContent = `<video src="${url}" controls></video>`;
+                        }
+                    } catch (err) {
+                        videoContent = `<div class="video-placeholder"><span style="font-size:48px;">🎥</span><p>视频加载失败</p></div>`;
+                    }
+                }
+                
+                item.innerHTML = `
+                    ${videoContent}
+                    <div class="video-item-actions">
+                        <button class="btn btn-danger" onclick="deleteVideo('${video.id}')">删除</button>
+                    </div>
+                `;
+                container.appendChild(item);
+            }
+        }
+
+        function getEmbedUrl(url) {
+            if (url.includes('bilibili.com')) {
+                const bvid = url.match(/BV[\w]+/)?.[0] || '';
+                return `//player.bilibili.com/player.html?bvid=${bvid}&high_quality=1`;
+            } else if (url.includes('youku.com')) {
+                const youkuId = url.match(/id_([a-zA-Z0-9]+)/)?.[1] || '';
+                return `https://player.youku.com/embed/${youkuId}`;
+            } else if (url.includes('v.qq.com')) {
+                const vid = url.match(/\/([a-zA-Z0-9]+)\.html/)?.[1] || '';
+                return `https://v.qq.com/txp/iframe/player.html?vid=${vid}`;
+            } else if (url.includes('iqiyi.com')) {
+                const vid = url.match(/vid=([a-zA-Z0-9]+)/)?.[1] || '';
+                return `https://open.iqiyi.com/player/iframe/player.html?vid=${vid}`;
+            }
+            return url;
+        }
+
+        async function renderCulture(data) {
+            const gallery = document.getElementById('cultureGallery');
+            gallery.innerHTML = '';
+
+            const items = data.culture || [];
+            if (items.length === 0) {
+                gallery.innerHTML = `
+                    <div class="culture-placeholder" onclick="openSettings();showTab('culture');">
+                        <span style="font-size:48px;">🎨</span>
+                        <p>点击添加企业文化内容</p>
+                    </div>
+                `;
+                return;
+            }
+
+            for (const item of items) {
+                const card = document.createElement('div');
+                card.className = 'culture-card';
+                
+                let imgHtml = '';
+                if (item.image) {
+                    try {
+                        const imgData = await getImageFromDB(item.image);
+                        if (imgData) {
+                            imgHtml = `<img src="${imgData}">`;
+                        }
+                    } catch (err) {
+                        console.error('加载企业文化图片失败:', err);
+                    }
+                }
+                
+                card.innerHTML = `
+                    ${imgHtml}
+                    <div class="culture-card-content">
+                        <h4 class="culture-card-title">${item.title}</h4>
+                        <p class="culture-card-text">${item.text}</p>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            }
+        }
+
+        function updateSpeedButtons(speed) {
+            document.querySelectorAll('.marquee-btn').forEach(btn => btn.classList.remove('active'));
+            if (speed === 'slow') document.querySelector('[onclick*="slow"]').classList.add('active');
+            else if (speed === 'medium') document.querySelector('[onclick*="medium"]').classList.add('active');
+            else if (speed === 'fast') document.querySelector('[onclick*="fast"]').classList.add('active');
+            else if (speed === 'custom') document.querySelector('[onclick*="medium"]').classList.add('active');
+        }
+
+        function openSettings() {
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordModal').classList.add('show');
+        }
+
+        function checkPassword() {
+            const password = document.getElementById('passwordInput').value;
+            const data = loadData();
+            // 如果数据中没有密码，使用默认密码 admin123
+            const storedPassword = data.password || DEFAULT_PASSWORD;
+            if (password === storedPassword) {
+                closeModal('passwordModal');
+                openModal('settingsModal');
+                loadSettingsForm();
+            } else {
+                showToast('密码错误！默认密码: admin123', 'error');
+            }
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('show');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('show');
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.settings-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.settings-tab').forEach(el => el.classList.remove('active'));
+            
+            document.querySelector(`[onclick*="${tabName}"]`).classList.add('active');
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+
+            if (tabName === 'products') {
+                renderProductList();
+            } else if (tabName === 'video') {
+                renderVideoList();
+            } else if (tabName === 'culture') {
+                renderCultureList();
+            } else if (tabName === 'nav') {
+                const data = loadData();
+                document.getElementById('settingNavBrand').value = data.navBrand || '';
+            }
+        }
+
+        function loadSettingsForm() {
+            const data = loadData();
+            document.getElementById('settingSlogan').value = data.slogan || '';
+            document.getElementById('settingMarqueeText').value = data.marqueeText;
+            document.getElementById('settingMarqueeSpeed').value = data.marqueeSpeed;
+            if (data.marqueeCustomSpeed) {
+                document.getElementById('customSpeedSeconds').value = data.marqueeCustomSpeed;
+            }
+            toggleCustomSpeed();
+            document.getElementById('settingPhone').value = data.phone;
+            document.getElementById('settingMobile').value = data.mobile;
+            document.getElementById('settingEmail').value = data.email;
+            document.getElementById('settingCompanyName').value = data.companyName || '';
+            document.getElementById('settingNavBrand').value = data.navBrand || '';
+            document.getElementById('oldPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            document.getElementById('imageQualitySlider').value = data.imageQuality || 70;
+            updateQualityDisplay();
+        }
+
+        function toggleCustomSpeed() {
+            const select = document.getElementById('settingMarqueeSpeed');
+            const customInput = document.getElementById('customSpeedInput');
+            if (select.value === 'custom') {
+                customInput.style.display = 'block';
+            } else {
+                customInput.style.display = 'none';
+            }
+        }
+
+        function getImageQuality() {
+            const slider = document.getElementById('imageQualitySlider');
+            return slider ? parseInt(slider.value) / 100 : 0.7;
+        }
+
+        function updateQualityDisplay() {
+            const slider = document.getElementById('imageQualitySlider');
+            const value = slider ? slider.value : 70;
+            document.getElementById('qualityValue').textContent = value + '%';
+        }
+
+        function compressImage(file, maxWidth = 1200, quality) {
+            if (quality === undefined) {
+                quality = getImageQuality();
+            }
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        
+                        if (width > maxWidth) {
+                            height = (height * maxWidth) / width;
+                            width = maxWidth;
+                        }
+                        
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // 处理拖拽上传的图片
+        function handleDragImage(type, files) {
+            if (!files || files.length === 0) {
+                showToast('请选择图片文件', 'error');
+                return;
+            }
+            const file = files[0];
+            processImageUpload(type, file);
+        }
+
+        // 处理点击上传的图片
+        async function handleImageUpload(type) {
+            const fileInput = type === 'hero' ? document.getElementById('heroImageInput') : document.getElementById('productImageInput');
+            const file = fileInput.files ? fileInput.files[0] : null;
+            
+            if (!file) {
+                return; // 用户取消选择，不显示错误
+            }
+            
+            processImageUpload(type, file);
+        }
+
+        // 实际处理图片上传
+        async function processImageUpload(type, file, productId = null) {
+            if (!file) {
+                showToast('请选择图片文件', 'error');
+                return;
+            }
+
+            if (!file.type.startsWith('image/')) {
+                showToast('请选择有效的图片文件（JPG、PNG、GIF、WEBP）', 'error');
+                return;
+            }
+
+            if (file.size > MAX_IMAGE_SIZE) {
+                showToast('图片太大，最大支持10MB，当前文件：' + (file.size / 1024 / 1024).toFixed(2) + 'MB', 'error');
+                return;
+            }
+
+            showToast('正在上传图片...', 'info');
+
+            try {
+                const compressed = await compressImage(file);
+                const imageId = 'img_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                
+                await saveImageToDB(imageId, compressed);
+                
+                const data = loadData();
+                
+                if (type === 'hero') {
+                    if (data.heroImage) {
+                        await deleteImageFromDB(data.heroImage).catch(() => {});
+                    }
+                    data.heroImage = imageId;
+                } else if (productId) {
+                    const product = data.products.find(p => p.id === productId);
+                    if (product) {
+                        if (product.image) {
+                            await deleteImageFromDB(product.image).catch(() => {});
+                        }
+                        product.image = imageId;
+                    }
+                }
+                
+                saveData(data);
+                render();
+                showToast('图片上传成功！', 'success');
+            } catch (err) {
+                showToast('图片上传失败：' + err.message, 'error');
+            }
+        }
+
+        // 处理拖拽上传的视频
+        function handleDragVideo(files) {
+            if (!files || files.length === 0) {
+                showToast('请选择视频文件', 'error');
+                return;
+            }
+            const file = files[0];
+            processVideoUpload(file);
+        }
+
+        // 处理点击上传的视频
+        async function handleVideoUpload() {
+            const fileInput = document.getElementById('videoFileInput');
+            const file = fileInput.files ? fileInput.files[0] : null;
+            
+            if (!file) {
+                return; // 用户取消选择
+            }
+            
+            processVideoUpload(file);
+        }
+
+        // 实际处理视频上传
+        async function processVideoUpload(file) {
+            if (!file) {
+                showToast('请选择视频文件', 'error');
+                return;
+            }
+
+            if (!file.type.startsWith('video/')) {
+                showToast('请选择有效的视频文件（MP4、WEBM、MOV）', 'error');
+                return;
+            }
+
+            if (file.size > MAX_VIDEO_SIZE) {
+                showToast('视频太大，最大支持50MB，当前文件：' + (file.size / 1024 / 1024).toFixed(2) + 'MB', 'error');
+                return;
+            }
+
+            showToast('正在上传视频...', 'info');
+            const progressBar = document.getElementById('videoProgress');
+            const progressFill = document.getElementById('videoProgressFill');
+            progressBar.style.display = 'block';
+            progressFill.style.width = '0%';
+
+            try {
+                const reader = new FileReader();
+                reader.onprogress = function(e) {
+                    if (e.lengthComputable) {
+                        const percent = Math.round((e.loaded / e.total) * 100);
+                        progressFill.style.width = percent + '%';
+                    }
+                };
+                
+                reader.onload = async function(e) {
+                    const blob = new Blob([e.target.result], { type: file.type });
+                    const videoId = 'video_' + Date.now();
+                    
+                    await saveVideoToDB(videoId, blob);
+                    
+                    const data = loadData();
+                    data.videoUrl = videoId;
+                    data.videoType = 'file';
+                    saveData(data);
+                    render();
+                    progressBar.style.display = 'none';
+                    progressFill.style.width = '0%';
+                    showToast('视频上传成功！', 'success');
+                };
+                
+                reader.onerror = function() {
+                    progressBar.style.display = 'none';
+                    showToast('视频上传失败，请重试', 'error');
+                };
+                
+                reader.readAsArrayBuffer(file);
+            } catch (err) {
+                progressBar.style.display = 'none';
+                showToast('视频上传失败：' + err.message, 'error');
+            }
+        }
+
+        function saveHomeSettings() {
+            const data = loadData();
+            data.slogan = document.getElementById('settingSlogan').value;
+            saveData(data);
+            render();
+            showToast('首页设置已保存！', 'success');
+        }
+
+        function saveVideoSettings() {
+            const data = loadData();
+            const link = document.getElementById('settingVideoLink').value.trim();
+            
+            if (link) {
+                if (data.videoType === 'file' && data.videoUrl) {
+                    deleteVideoFromDB(data.videoUrl).catch(() => {});
+                }
+                data.videoUrl = link;
+                data.videoType = 'link';
+                saveData(data);
+                render();
+                showToast('视频设置已保存！', 'success');
+            } else {
+                showToast('请输入视频链接', 'error');
+            }
+        }
+
+        function saveMarqueeSettings() {
+            const data = loadData();
+            data.marqueeText = document.getElementById('settingMarqueeText').value;
+            data.marqueeSpeed = document.getElementById('settingMarqueeSpeed').value;
+            saveData(data);
+            render();
+            showToast('字幕设置已保存！', 'success');
+        }
+
+        function saveContactSettings() {
+            const data = loadData();
+            data.phone = document.getElementById('settingPhone').value;
+            data.mobile = document.getElementById('settingMobile').value;
+            data.email = document.getElementById('settingEmail').value;
+            saveData(data);
+            render();
+            showToast('联系方式已保存！', 'success');
+        }
+
+        function saveCompanyName() {
+            const data = loadData();
+            data.companyName = document.getElementById('settingCompanyName').value.trim();
+            saveData(data);
+            render();
+            showToast('公司名称已保存！', 'success');
+        }
+
+        function changePassword() {
+            const data = loadData();
+            const oldPwd = document.getElementById('oldPassword').value;
+            const newPwd = document.getElementById('newPassword').value;
+            const confirmPwd = document.getElementById('confirmPassword').value;
+
+            if (oldPwd !== data.password && oldPwd !== DEFAULT_PASSWORD) {
+                showToast('当前密码错误！', 'error');
+                return;
+            }
+
+            if (newPwd.length < 6) {
+                showToast('新密码至少需要6位字符', 'error');
+                return;
+            }
+
+            if (newPwd !== confirmPwd) {
+                showToast('两次输入的新密码不一致', 'error');
+                return;
+            }
+
+            data.password = newPwd;
+            saveData(data);
+            document.getElementById('oldPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            showToast('密码修改成功！', 'success');
+        }
+
+        function saveNavBrand() {
+            const data = loadData();
+            data.navBrand = document.getElementById('navBrand').textContent.trim();
+            saveData(data);
+        }
+
+        function saveNavBrandSettings() {
+            const data = loadData();
+            data.navBrand = document.getElementById('settingNavBrand').value.trim();
+            saveData(data);
+            render();
+            showToast('导航设置已保存！', 'success');
+        }
+
+        // 拖动功能
+        let dragTarget = null;
+        let dragOffsetX = 0;
+        let dragOffsetY = 0;
+        let isDragging = false;
+
+        function startDrag(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            
+            const slogan = document.getElementById('companySlogan');
+            if (!slogan) return;
+            
+            slogan.classList.add('dragging');
+            dragTarget = slogan;
+            
+            const rect = slogan.getBoundingClientRect();
+            const clientX = e.clientX || e.touches[0].clientX;
+            const clientY = e.clientY || e.touches[0].clientY;
+            dragOffsetX = clientX - rect.left;
+            dragOffsetY = clientY - rect.top;
+            
+            isDragging = false;
+            setTimeout(() => { isDragging = true; }, 50);
+            
+            document.addEventListener('mousemove', doDrag);
+            document.addEventListener('mouseup', stopDrag);
+            document.addEventListener('touchmove', doDrag);
+            document.addEventListener('touchend', stopDrag);
+        }
+
+        function doDrag(e) {
+            if (!dragTarget) return;
+            e.preventDefault();
+            
+            const clientX = e.clientX || e.touches[0].clientX;
+            const clientY = e.clientY || e.touches[0].clientY;
+            
+            const parent = dragTarget.parentElement;
+            const parentRect = parent.getBoundingClientRect();
+            
+            const newLeft = clientX - parentRect.left - dragOffsetX;
+            const newTop = clientY - parentRect.top - dragOffsetY;
+            
+            const percentLeft = (newLeft / parentRect.width) * 100;
+            const percentTop = (newTop / parentRect.height) * 100;
+            
+            dragTarget.style.left = percentLeft + '%';
+            dragTarget.style.top = percentTop + '%';
+        }
+
+        function stopDrag() {
+            if (dragTarget) {
+                dragTarget.classList.remove('dragging');
+                const data = loadData();
+                data.sloganPosition = {
+                    top: dragTarget.style.top,
+                    left: dragTarget.style.left
+                };
+                saveData(data);
+            }
+            dragTarget = null;
+            isDragging = false;
+            document.removeEventListener('mousemove', doDrag);
+            document.removeEventListener('mouseup', stopDrag);
+            document.removeEventListener('touchmove', doDrag);
+            document.removeEventListener('touchend', stopDrag);
+        }
+
+        function editSlogan() {
+            if (isDragging) return;
+            const slogan = document.getElementById('companySlogan');
+            slogan.setAttribute('contenteditable', 'true');
+            slogan.focus();
+            slogan.addEventListener('blur', saveSlogan);
+        }
+
+        function saveSlogan() {
+            const slogan = document.getElementById('companySlogan');
+            slogan.removeAttribute('contenteditable');
+            slogan.removeEventListener('blur', saveSlogan);
+            
+            const data = loadData();
+            data.slogan = slogan.textContent.trim();
+            saveData(data);
+            showToast('标语已更新！', 'success');
+        }
+
+        // 视频管理
+        async function renderVideoList() {
+            const data = loadData();
+            const list = document.getElementById('videoList');
+            list.innerHTML = '';
+
+            const videos = data.videos || [];
+            if (videos.length === 0) {
+                list.innerHTML = '<p style="color:#64748b;text-align:center;">暂无视频，点击下方添加</p>';
+                return;
+            }
+
+            for (const video of videos) {
+                const item = document.createElement('div');
+                item.style.background = '#0f172a';
+                item.style.padding = '15px';
+                item.style.borderRadius = '10px';
+                item.style.marginBottom = '15px';
+                item.style.border = '1px solid #334155';
+                item.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="color:#00d4ff;">${video.type === 'link' ? '🔗 链接视频' : '📹 本地视频'}</span>
+                        <button class="btn btn-danger" onclick="deleteVideo('${video.id}')" style="padding:5px 10px;font-size:12px;">删除</button>
+                    </div>
+                `;
+                list.appendChild(item);
+            }
+        }
+
+        async function addNewVideo() {
+            const linkInput = document.getElementById('newVideoLink');
+            const link = linkInput.value.trim();
+            const fileInput = document.getElementById('videoFileInput');
+            const file = fileInput.files ? fileInput.files[0] : null;
+
+            if (!link && !file) {
+                showToast('请上传视频或粘贴链接', 'error');
+                return;
+            }
+
+            const data = loadData();
+            data.videos = data.videos || [];
+
+            if (link) {
+                data.videos.push({
+                    id: 'link_' + Date.now(),
+                    type: 'link',
+                    url: link
+                });
+                saveData(data);
+                render();
+                linkInput.value = '';
+                showToast('视频链接已添加！', 'success');
+            } else if (file) {
+                if (!file.type.startsWith('video/')) {
+                    showToast('请选择有效的视频文件', 'error');
+                    return;
+                }
+                if (file.size > MAX_VIDEO_SIZE) {
+                    showToast('视频太大，最大支持50MB', 'error');
+                    return;
+                }
+
+                showToast('正在上传视频...', 'info');
+                const progressBar = document.getElementById('videoProgress');
+                const progressFill = document.getElementById('videoProgressFill');
+                progressBar.style.display = 'block';
+                progressFill.style.width = '0%';
+
+                try {
+                    const reader = new FileReader();
+                    reader.onprogress = function(e) {
+                        if (e.lengthComputable) {
+                            const percent = Math.round((e.loaded / e.total) * 100);
+                            progressFill.style.width = percent + '%';
+                        }
+                    };
+                    
+                    reader.onload = async function(e) {
+                        const blob = new Blob([e.target.result], { type: file.type });
+                        const videoId = 'video_' + Date.now();
+                        
+                        await saveVideoToDB(videoId, blob);
+                        
+                        data.videos.push({
+                            id: videoId,
+                            type: 'file',
+                            url: ''
+                        });
+                        saveData(data);
+                        render();
+                        fileInput.value = '';
+                        progressBar.style.display = 'none';
+                        progressFill.style.width = '0%';
+                        showToast('视频上传成功！', 'success');
+                        renderVideoList();
+                    };
+                    
+                    reader.onerror = function() {
+                        progressBar.style.display = 'none';
+                        showToast('视频上传失败', 'error');
+                    };
+                    
+                    reader.readAsArrayBuffer(file);
+                } catch (err) {
+                    showToast('视频上传失败：' + err.message, 'error');
+                }
+            }
+        }
+
+        async function deleteVideo(videoId) {
+            if (!confirm('确定删除该视频吗？')) return;
+            
+            const data = loadData();
+            const video = data.videos.find(v => v.id === videoId);
+            
+            if (video && video.type === 'file') {
+                await deleteVideoFromDB(videoId).catch(() => {});
+            }
+            
+            data.videos = data.videos.filter(v => v.id !== videoId);
+            saveData(data);
+            render();
+            renderVideoList();
+            showToast('视频已删除！', 'info');
+        }
+
+        // 企业文化管理
+        async function renderCultureList() {
+            const data = loadData();
+            const list = document.getElementById('cultureList');
+            list.innerHTML = '';
+
+            const items = data.culture || [];
+            if (items.length === 0) {
+                list.innerHTML = '<p style="color:#64748b;text-align:center;">暂无企业文化内容，点击下方添加</p>';
+                return;
+            }
+
+            for (const item of items) {
+                const div = document.createElement('div');
+                div.style.background = '#0f172a';
+                div.style.padding = '15px';
+                div.style.borderRadius = '10px';
+                div.style.marginBottom = '15px';
+                div.style.border = '1px solid #334155';
+                div.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="color:#00d4ff;">${item.title || '未命名'}</span>
+                        <button class="btn btn-danger" onclick="deleteCulture(${item.id})" style="padding:5px 10px;font-size:12px;">删除</button>
+                    </div>
+                    <p style="color:#64748b;font-size:12px;margin-top:8px;">${item.text || ''}</p>
+                `;
+                list.appendChild(div);
+            }
+        }
+
+        function previewCultureImage(input) {
+            const preview = document.getElementById('cultureImagePreview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        async function addCulture() {
+            const title = document.getElementById('newCultureTitle').value.trim();
+            const text = document.getElementById('newCultureText').value.trim();
+            const imageInput = document.getElementById('cultureImageInput');
+
+            if (!title) {
+                showToast('请输入标题', 'error');
+                return;
+            }
+
+            const data = loadData();
+            data.culture = data.culture || [];
+
+            const newItem = {
+                id: Date.now(),
+                title: title,
+                text: text,
+                image: ''
+            };
+
+            if (imageInput.files && imageInput.files[0]) {
+                const file = imageInput.files[0];
+                if (!file.type.startsWith('image/')) {
+                    showToast('请选择有效的图片文件', 'error');
+                    return;
+                }
+                if (file.size > MAX_IMAGE_SIZE) {
+                    showToast('图片太大，最大支持10MB', 'error');
+                    return;
+                }
+
+                try {
+                    const compressed = await compressImage(file);
+                    const imageId = 'culture_img_' + Date.now();
+                    await saveImageToDB(imageId, compressed);
+                    newItem.image = imageId;
+                } catch (err) {
+                    showToast('图片上传失败', 'error');
+                    return;
+                }
+            }
+
+            data.culture.push(newItem);
+            saveData(data);
+            render();
+
+            document.getElementById('newCultureTitle').value = '';
+            document.getElementById('newCultureText').value = '';
+            imageInput.value = '';
+            document.getElementById('cultureImagePreview').style.display = 'none';
+
+            renderCultureList();
+            showToast('企业文化已添加！', 'success');
+        }
+
+        async function deleteCulture(id) {
+            if (!confirm('确定删除该企业文化吗？')) return;
+            
+            const data = loadData();
+            const item = data.culture.find(c => c.id === id);
+            
+            if (item && item.image) {
+                await deleteImageFromDB(item.image).catch(() => {});
+            }
+            
+            data.culture = data.culture.filter(c => c.id !== id);
+            saveData(data);
+            render();
+            renderCultureList();
+            showToast('企业文化已删除！', 'info');
+        }
+
+        function saveHomeSettings() {
+            const data = loadData();
+            data.slogan = document.getElementById('settingSlogan').value;
+            data.imageQuality = parseInt(document.getElementById('imageQualitySlider').value);
+            saveData(data);
+            render();
+            showToast('首页设置已保存！', 'success');
+        }
+
+        function saveMarqueeSettings() {
+            const data = loadData();
+            data.marqueeText = document.getElementById('settingMarqueeText').value;
+            data.marqueeSpeed = document.getElementById('settingMarqueeSpeed').value;
+            if (data.marqueeSpeed === 'custom') {
+                data.marqueeCustomSpeed = parseInt(document.getElementById('customSpeedSeconds').value) || 60;
+            }
+            saveData(data);
+            render();
+            showToast('字幕设置已保存！', 'success');
+        }
+
+        async function renderProductList() {
+            const data = loadData();
+            const list = document.getElementById('productList');
+            list.innerHTML = '';
+
+            for (const [index, p] of data.products.entries()) {
+                const item = document.createElement('div');
+                item.style.background = '#0f172a';
+                item.style.padding = '20px';
+                item.style.borderRadius = '10px';
+                item.style.marginBottom = '15px';
+                item.style.border = '1px solid #334155';
+                
+                let imgPreview = '<span>🖼️ 点击上传图片</span>';
+                if (p.image) {
+                    try {
+                        const imgData = await getImageFromDB(p.image);
+                        if (imgData) {
+                            imgPreview = '<img src="' + imgData + '" style="max-width:100px;">';
+                        }
+                    } catch (err) {
+                        console.error('加载产品预览图片失败:', err);
+                    }
+                }
+                
+                item.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+                        <span style="font-weight:bold;color:#00d4ff;">产品 ${index + 1}</span>
+                        <button class="btn btn-danger" onclick="deleteProduct(${p.id})" style="padding:5px 10px;font-size:12px;">删除</button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">产品名称</label>
+                        <input type="text" class="form-input" value="${p.name}" onchange="updateProduct(${p.id}, 'name', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">产品描述</label>
+                        <textarea class="form-textarea" onchange="updateProduct(${p.id}, 'desc', this.value)">${p.desc}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">产品规格</label>
+                        <input type="text" class="form-input" value="${p.specs}" onchange="updateProduct(${p.id}, 'specs', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">产品图片</label>
+                        <div class="upload-area" onclick="document.getElementById('productImg_${p.id}').click()">
+                            <input type="file" id="productImg_${p.id}" accept="image/*" onchange="handleProductImageUpload(${p.id}, this)">
+                            ${imgPreview}
+                        </div>
+                    </div>
+                `;
+                list.appendChild(item);
+            }
+        }
+
+        function addProduct() {
+            const data = loadData();
+            const newId = Math.max(...data.products.map(p => p.id)) + 1;
+            data.products.push({
+                id: newId,
+                name: '新产品',
+                desc: '产品描述',
+                specs: '产品规格',
+                image: ''
+            });
+            saveData(data);
+            render();
+            renderProductList();
+            showToast('产品已添加！', 'success');
+        }
+
+        function updateProduct(id, field, value) {
+            const data = loadData();
+            const product = data.products.find(p => p.id === id);
+            if (product) {
+                product[field] = value;
+                saveData(data);
+                render();
+            }
+        }
+
+        async function deleteProduct(id) {
+            if (confirm('确定删除该产品吗？')) {
+                const data = loadData();
+                const product = data.products.find(p => p.id === id);
+                if (product && product.image) {
+                    await deleteImageFromDB(product.image).catch(() => {});
+                }
+                data.products = data.products.filter(p => p.id !== id);
+                saveData(data);
+                render();
+                renderProductList();
+                showToast('产品已删除！', 'info');
+            }
+        }
+
+        async function handleProductImageUpload(id, input) {
+            const file = input.files ? input.files[0] : null;
+            if (!file) return;
+
+            processImageUpload('product', file, id);
+        }
+
+        function setMarqueeSpeed(speed) {
+            const data = loadData();
+            data.marqueeSpeed = speed;
+            saveData(data);
+            
+            // 只更新字幕速度，不重新渲染整个页面（避免视频重新加载）
+            const marqueeText = document.getElementById('marqueeText');
+            marqueeText.classList.remove('speed-slow', 'speed-medium', 'speed-fast', 'speed-custom');
+            marqueeText.classList.add(`speed-${speed}`);
+            if (speed === 'custom' && data.marqueeCustomSpeed) {
+                marqueeText.style.setProperty('--marquee-duration', data.marqueeCustomSpeed + 's');
+            }
+            updateSpeedButtons(speed);
+        }
+
+        function toggleMarquee() {
+            const marqueeText = document.getElementById('marqueeText');
+            const toggleBtn = document.getElementById('marqueeToggle');
+            
+            if (marqueeText.classList.contains('scrolling')) {
+                marqueeText.classList.remove('scrolling');
+                toggleBtn.textContent = '▶️';
+            } else {
+                marqueeText.classList.add('scrolling');
+                toggleBtn.textContent = '⏸️';
+            }
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = `toast ${type}`;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function exportData() {
+            const data = loadData();
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'site_data_backup.json';
+            a.click();
+            showToast('数据导出成功！', 'success');
+        }
+
+        function importData() {
+            const input = document.getElementById('importDataInput');
+            const file = input.files ? input.files[0] : null;
+            
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    saveData(data);
+                    render();
+                    showToast('数据导入成功！', 'success');
+                } catch (err) {
+                    showToast('数据导入失败：无效的JSON文件', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetData() {
+            if (confirm('确定要重置所有数据吗？此操作不可恢复！')) {
+                localStorage.removeItem('siteData');
+                indexedDB.deleteDatabase('SiteDB');
+                render();
+                showToast('数据已重置！', 'info');
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('show');
+            }
+        });
+
+        render();
+    </script>
+</body>
+</html>
